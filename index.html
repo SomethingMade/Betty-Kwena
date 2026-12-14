@@ -1493,21 +1493,6 @@ body.dr #drawer>*:nth-child(1){transition-delay:.06s}body.dr #drawer>*:nth-child
 <style>
 /* ===== MOBILE FIX: Settings sheet must not overflow, drawer must not stack under a sheet ===== */
 @media(max-width:860px){
-  /* sheet itself: never wider than the screen, never scrolls sideways */
-  #prof.ov{align-items:flex-end!important}
-  #prof .box.prof{width:100%!important;max-width:100%!important;max-height:88dvh!important;overflow-x:hidden!important;overflow-y:auto!important;padding:18px 16px max(18px,env(safe-area-inset-bottom))!important}
-  /* Settings rows: label on the left, control on the right — wrap instead of spilling off-screen */
-  .prof .pf-row{display:flex;flex-wrap:wrap;gap:8px 10px;min-height:44px;overflow:visible}
-  .prof .pf-row>span{flex:1 1 110px;min-width:0}
-  .prof .pf-row .seg{flex:0 1 auto;max-width:100%;flex-wrap:wrap}
-  .prof .pf-row .seg button{padding:7px 12px;font-size:13px;white-space:nowrap;min-height:32px}
-  .prof .pf-row .sw{flex:none}
-  /* Firebase row + released projects: long URLs wrap, buttons don't get pushed off */
-  .prof .fbbox .row,.prof .row{flex-wrap:wrap}
-  .prof .fbbox input,.prof .fbbox textarea{min-width:0;flex:1 1 160px}
-  .prof .rel{flex-wrap:wrap;gap:6px}
-  .prof .rel b,.prof .rel small{word-break:break-all;max-width:100%}
-  .prof .rel .ib{flex:none}
   /* sheet always sits ABOVE the drawer, and is never pushed by it */
   .ov.on{z-index:80!important}
   #plusMenu,#imgEdit{z-index:80}
@@ -1516,20 +1501,6 @@ body.dr #drawer>*:nth-child(1){transition-delay:.06s}body.dr #drawer>*:nth-child
 }
 </style>
 
-<style>
-@media(max-width:860px){
-  #prof{align-items:stretch!important;padding:0!important;background:var(--canvas)!important}
-  #prof .box.prof{width:100%!important;max-width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;box-shadow:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:14px 16px max(24px,env(safe-area-inset-bottom))!important;animation:none!important}
-  #prof .pf-head{position:sticky;top:-14px;z-index:3;background:var(--sheet);padding:10px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
-  #prof .pf-row{flex-wrap:wrap;gap:8px 10px}
-  #prof .pf-row>span{flex:1 1 110px;min-width:0}
-  #prof .pf-row .seg{max-width:100%;flex-wrap:wrap}
-  #prof .pf-row .seg button{padding:7px 12px;font-size:13px;white-space:nowrap}
-  #prof .fbbox .row,#prof .row{flex-wrap:wrap}
-  #prof .rel{flex-wrap:wrap;gap:6px}
-  #prof .rel b,#prof .rel small{word-break:break-all;max-width:100%}
-}
-</style>
 <style>
 .meta-think{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 2px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
 .meta-think-orb{width:24px!important;height:24px!important;flex:none;position:relative;animation:habaThinkBreathe 2.2s ease-in-out infinite}
@@ -1600,37 +1571,52 @@ html[data-theme="dark"] .dc-new{background:#fff;color:#111}
 #drawer .dr-foot{display:grid;gap:2px;padding:10px;border-top:1px solid var(--line);background:var(--canvas)}
 #drawer .dr-foot .btn{justify-content:flex-start;border-radius:12px;background:none;border:0;box-shadow:none;padding:0 12px;height:44px;font-size:15px;font-weight:500}
 #drawer .dr-foot .btn:hover{background:var(--hover)}
-/* ===== SETTINGS — like Meta AI: full page, grouped cards, hairline rows ===== */
-#prof{align-items:stretch!important;padding:0!important;background:var(--canvas)!important}
-#prof .box.prof{width:100%!important;max-width:680px!important;height:100dvh!important;max-height:100dvh!important;margin:0 auto!important;border-radius:0!important;box-shadow:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 18px max(28px,env(safe-area-inset-bottom))!important;animation:none!important;background:var(--canvas)}
-.pf-top{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:3;background:var(--canvas);padding:calc(10px + env(safe-area-inset-top)) 0 8px;margin:0 -18px;padding-left:18px;padding-right:18px}
-.pf-back{width:40px;height:40px;border-radius:99px}
-.pf-back:hover{background:var(--hover)}
-.pf-title{font-size:20px;font-weight:700;letter-spacing:-.02em}
-.pf-topsp{flex:1}
-#prof .pf-head{display:flex;align-items:center;gap:14px;padding:14px 0 20px;border:0}
+/* ===== SETTINGS — a real full-screen page (not a sheet): fixed header, scrolling body ===== */
+#prof{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:var(--canvas);color:var(--tx);overscroll-behavior:contain}
+#prof.on{display:flex;animation:pfIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes pfIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#prof.on{animation:none}}
+#prof .pf-top{flex:none;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:var(--canvas);border-bottom:1px solid var(--line)}
+#prof .pf-back{flex:none;width:44px;height:44px;min-height:44px;border-radius:99px;display:grid;place-items:center}
+#prof .pf-back:hover,#prof .pf-back:active{background:var(--hover)}
+#prof .pf-title{font-size:19px;font-weight:700;letter-spacing:-.02em}
+#prof .pf-topsp{flex:1}
+#prof .pf-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#prof .pf-inner{width:100%;max-width:640px;margin:0 auto}
+#prof .pf-head{display:flex;align-items:center;gap:14px;padding:18px 0 20px;margin:0;border:0}
 #prof .pf-head .av.big{width:56px;height:56px;font-size:22px;margin:0;flex:none}
 #prof .pf-who{display:grid;min-width:0}
 #prof .pf-who b{font-size:18px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #prof .pf-who span{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#prof .pf-sec{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:4px 16px;margin:0 0 16px}
-#prof .pf-sec .dr-l{padding:14px 0 8px;font-size:13px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
-#prof .pf-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
-#prof .pf-sec .pf-row:first-of-type{border-top:0}
-#prof .pf-row>span{flex:1;min-width:0;font-size:15px;font-weight:500}
+#prof .pf-sec{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:4px 16px;margin:0 0 14px}
+#prof .pf-sec .dr-l{padding:14px 0 6px;font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+#prof .pf-row{display:flex;align-items:center;gap:8px 12px;min-height:56px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+#prof .pf-sec .dr-l+.pf-row,#prof .pf-sec .dr-l+div>.pf-row:first-child{border-top:0}
+#prof .pf-row>span:not(.chip){flex:1 1 130px;min-width:0;font-size:15px;font-weight:500}
 #prof .pf-row>span small{display:block;font-size:12.5px;color:var(--dim);font-weight:400;margin-top:2px}
-#prof .pf-row .chip{flex:none}
-#prof .pf-row b{flex:none;font-size:15px}
-#prof .pf-row .seg{flex:none}
-#prof .pf-row .sw{flex:none}
-#prof .pf-row .btn{flex:none}
-#prof .pf-add{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
-#prof .pf-add input{flex:1;min-width:0}
-#prof .pf-note{font-size:12.5px;color:var(--dim);padding:4px 0 8px}
-#prof .pf-act{display:grid;gap:10px;padding:4px 0 10px}
-#prof .pf-act .btn{height:48px;border-radius:99px;font-size:15px;justify-content:center}
+#prof .pf-row .chip,#prof .pf-row b,#prof .pf-row .seg,#prof .pf-row .sw{flex:none}
+#prof .pf-row .btn{flex:none;width:auto;min-height:44px;padding:8px 16px}
+#prof .pf-row .seg{max-width:100%}
+#prof .pf-row .seg button{min-height:38px;padding:6px 14px;font-size:14px;white-space:nowrap}
+#prof .pf-row .sw{width:48px;height:28px}
+#prof .pf-row .sw i{top:4px;left:4px;width:20px;height:20px}
+#prof .pf-row .sw[aria-checked=true] i{transform:translateX(20px)}
+#prof .pf-add{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line);margin:0}
+#prof .pf-add input{flex:1;min-width:0;margin:0;width:auto;font-size:16px;min-height:44px;padding:8px 14px}
+#prof .pf-add .btn{flex:none;width:auto;min-height:44px;padding:8px 18px}
+#prof .pf-member{min-height:48px;border-top:1px solid var(--line)}
+#prof .pf-member .ib{width:44px;height:44px}
+#prof .pf-note{font-size:12.5px;line-height:1.5;color:var(--dim);padding:4px 0 10px;margin:0}
+#prof .rl-row{display:flex;align-items:center;gap:6px;min-height:56px;padding:8px 0;border-top:1px solid var(--line)}
+#prof .rl-row .t{flex:1;min-width:0;display:grid}
+#prof .rl-row .t b,#prof .rl-row .t a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#prof .rl-row .ib{flex:none;width:44px;height:44px}
+#prof .rl-none{padding:6px 0 14px;font-size:14px;line-height:1.5;color:var(--dim)}
+#prof .pf-act{display:grid;gap:10px;padding:6px 0 4px}
+#prof .pf-act .btn{width:100%;height:50px;min-height:50px;border-radius:99px;font-size:15px;justify-content:center}
 #prof .pf-act #psignout{background:none;border:1px solid var(--line);color:#d32f2f}
-#prof .pf-act #pupgrade{justify-content:center}
+@media(min-width:861px){#prof .pf-body{padding-top:8px}#prof .pf-top{padding-left:max(18px,env(safe-area-inset-left))}}
+@media(max-width:380px){#prof .pf-sec{padding:2px 14px;border-radius:16px}#prof .pf-row .seg button{padding:6px 11px;font-size:13.5px}}
 html[data-theme="dark"] #drawer{background:#121214!important;border-right-color:rgba(255,255,255,.08)}
 html[data-theme="dark"] .dc-new{background:#fff;color:#111}
 html[data-theme="dark"] .dc-foot,html[data-theme="dark"] #drawer .dr-foot{background:#121214}
@@ -1801,8 +1787,10 @@ html[data-theme="dark"] .dc-foot,html[data-theme="dark"] #drawer .dr-foot{backgr
   </ul>
   <div class="row"><button class="btn" id="paycancel">Not now</button><button class="btn gold" id="paybuy">Go Pro · R79</button></div>
   <p class="paynote">Once-off payment · Secure payment by Yoco</p></div></div>
-<div class="ov" id="prof"><div class="box prof" role="dialog" aria-modal="true" aria-label="Your account">
-  <div class="pf-top"><button class="ib pf-back" id="pclose" aria-label="Back"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b class="pf-title">Settings</b><span class="pf-topsp"></span></div><div class="pf-head"><span class="av big" id="pavbig"></span><div class="pf-who"><b id="pname"></b><span id="pmail"></span></div></div>
+<section id="prof" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="pf-top"><button class="ib pf-back" id="pclose" aria-label="Back"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b class="pf-title">Settings</b><span class="pf-topsp"></span></div>
+  <div class="pf-body"><div class="pf-inner">
+  <div class="pf-head"><span class="av big" id="pavbig"></span><div class="pf-who"><b id="pname"></b><span id="pmail"></span></div></div>
   <div class="pf-sec"><div class="dr-l">Account</div>
     <div class="pf-row"><span>Plan</span><span class="chip" id="pplan"></span></div>
     <div class="pf-row"><span>AI messages today</span><b id="pai"></b></div>
@@ -1823,7 +1811,8 @@ html[data-theme="dark"] .dc-foot,html[data-theme="dark"] #drawer .dr-foot{backgr
   </div>
   <div class="pf-sec"><div class="dr-l">Released projects</div><div id="prels"></div></div>
   <div class="pf-act"><button class="btn gold" id="pupgrade"><svg class="i"><use href="#i-crown"/></svg>Go Pro</button><button class="btn" id="psignout"><svg class="i"><use href="#i-log-out"/></svg>Sign out</button></div>
-</div></div>
+  </div></div>
+</section>
 <div class="ov" id="fbo"><div class="box fbbox" role="dialog" aria-modal="true" aria-label="Firebase backend">
   <div class="tile acc"><svg class="i"><use href="#i-database"/></svg></div>
   <h2>Firebase backend</h2>
@@ -3240,11 +3229,15 @@ $('#pteamin').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#pteamg
 $('#pteamlist').onclick=async e=>{ const rm=e.target.closest('[data-rm]'), lv=e.target.closest('#pteamleave');
   if(rm){ const em=rm.dataset.rm; if(!await uiConfirm({title:'Remove from team?',msg:`${em} will lose Pro access right away.`,ok:'Remove',icon:'trash',tone:'bad',danger:true})) return; await teamCall({op:'remove',email:em},rm); }
   else if(lv){ if(!await uiConfirm({title:'Leave this team?',msg:'You will lose Pro unless you have your own plan.',ok:'Leave',icon:'log-out'})) return; await teamCall({op:'leave'},lv); } };
-const openProfile=()=>{ if(!auth.currentUser){ $('#gate').classList.add('on'); return; } paintProfile(); loadTeam(); applySettings(); closeDrawer(); $('#prof').classList.add('on'); };
-const closeProfile=()=>$('#prof').classList.remove('on');
+const profEl=$('#prof');
+const openProfile=()=>{ if(!auth.currentUser){ $('#gate').classList.add('on'); return; } paintProfile(); loadTeam(); applySettings(); closeDrawer();
+  if(!profEl.classList.contains('on')){ try{ history.pushState({haba:'prof'},''); }catch(e){} }
+  profEl.classList.add('on'); const pb=profEl.querySelector('.pf-body'); if(pb) pb.scrollTop=0; };
+const hideProfile=()=>profEl.classList.remove('on');
+const closeProfile=()=>{ if(!profEl.classList.contains('on')) return; hideProfile(); try{ if(history.state&&history.state.haba==='prof') history.back(); }catch(e){} };
+addEventListener('popstate',hideProfile);
 $('#avatar').onclick=openProfile; $('#pclose').onclick=closeProfile;
-$('#prof').onclick=e=>{ if(e.target.id==='prof') closeProfile(); };
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#dlg').classList.contains('on')) closeProfile(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!document.querySelector('.ov.on')) closeProfile(); });
 $('#sfont').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; settings.fontSize=+b.dataset.v; saveSettings(); applySettings(); }; $('#stheme').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; settings.theme=b.dataset.v; saveSettings(); applySettings(); };
 $('#swrap').onclick=()=>{ settings.wrap=!settings.wrap; saveSettings(); applySettings(); };
 $('#pupgrade').onclick=()=>{ closeProfile(); showPay(); };
