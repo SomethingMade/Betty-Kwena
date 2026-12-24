@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 .chead{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 65%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .tabs{display:flex}.tab{flex:1;height:53px;font-size:15px;color:var(--sec);font-weight:500;position:relative}
 .tab:hover{background:var(--hover2)}.tab.on{color:var(--text);font-weight:700}
-.tab.on::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:56px;height:4px;border-radius:999px;background:var(--accent)}
+.tab.on::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:56px;height:4px;border-radius:999px;background:var(--text)}
 .hbar{display:flex;align-items:center;gap:20px;padding:0 16px;height:53px}
 .hbar h1{font-size:20px;font-weight:800}.hbar small{color:var(--sec);font-size:13px;display:block}
 .iconbtn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
@@ -174,7 +174,46 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 .cover{height:130px}.pinfo .av{width:90px;height:90px;margin-top:-45px;font-size:34px}
 .composer.homecomp{display:none}
 }
-</style></head><body>
+</style>
+<style id="harbor-mobile-x">
+/* Mobile home matched to reference: avatar + centered logo, tabs with +, live pill, + FAB, 5-icon nav */
+.tab{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.tab .ic{width:18px;height:18px}
+.tab-plus{width:53px;height:53px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--text);background:none;border:0;cursor:pointer}
+.tab-plus .ic{width:22px;height:22px}
+.tab-plus:hover{background:var(--hover2)}
+.spaces-row{display:flex;gap:10px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid var(--border);scrollbar-width:none}
+.spaces-row::-webkit-scrollbar{display:none}
+.space-pill{flex:none;display:flex;align-items:center;gap:10px;max-width:100%;padding:6px 8px 6px 6px;border:0;border-radius:999px;background:#ffd7e0;color:#0f1419;cursor:pointer;text-align:left}
+[data-theme=dark] .space-pill{background:#3a1220;color:#f7e8ec}
+.space-pill .sp-av{display:flex;border:2px solid #f4212e;border-radius:50%;padding:1px}
+.space-pill .sp-title{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.space-pill .sp-live{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;white-space:nowrap}
+.space-pill .sp-live b{color:#f4212e;letter-spacing:.02em}
+.space-pill .sp-live i{width:8px;height:8px;border-radius:50%;background:#f4212e;animation:spPulse 1.2s ease-in-out infinite}
+.space-pill .sp-listeners{display:flex}
+.space-pill .sp-listeners .av{border:2px solid #ffd7e0;margin-left:-10px}
+[data-theme=dark] .space-pill .sp-listeners .av{border-color:#3a1220}
+.space-pill .sp-listeners .av:first-child{margin-left:0}
+.sp-av.big{display:inline-flex;border:3px solid #f4212e;border-radius:50%;padding:2px}
+@keyframes spPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:700px){
+ #mtop{position:sticky;top:0;height:53px;padding:6px 16px}
+ #mtop .logo{position:absolute;left:50%;transform:translateX(-50%);width:40px;height:40px}
+ #mtop .logo svg{width:30px;height:30px}
+ #mtop .mtop-sp{width:34px}
+ .tab{font-size:17px;height:53px}
+ .tab.on::after{width:64px}
+ #fab{width:64px;height:64px;right:16px;bottom:calc(69px + env(safe-area-inset-bottom));background:#1d9bf0;box-shadow:rgba(0,0,0,.25) 0 6px 16px}
+ #fab .ic{width:30px;height:30px;stroke-width:2.2}
+ #mnav button{height:53px}
+ #mnav .ic{width:27px;height:27px}
+ #mnav .dot{background:#1d9bf0;top:5px}
+ .post{padding:12px 16px}
+ .pmedia{border-radius:16px}
+}
+</style>
+</head><body>
 <!-- ===== Harbor splash screen (signup included) ===== -->
 <style id="harbor-splash-css">
 button,input,textarea,select{font-family:inherit}
@@ -275,6 +314,10 @@ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 more:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="16" cy="12" r=".6" fill="currentColor"/>',
 dots:'<circle cx="5" cy="12" r=".7" fill="currentColor"/><circle cx="12" cy="12" r=".7" fill="currentColor"/><circle cx="19" cy="12" r=".7" fill="currentColor"/>',
 feather:'<path d="M20 4c-6 0-12 5-13.5 12.5L5 21l4.5-1.5C17 18 20 12 20 4Z"/><path d="M5 19C8 14 12 10 17 7"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+chev:'<path d="m6 9 6 6 6-6"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+spark:'<path d="M4 20 20 4"/><path d="M20 20c-6 0-9-3-9-9"/><path d="M4 4c6 0 9 3 9 9"/>',
 reply:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/>',
 repost:'<path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a5 5 0 0 1 5-5h13"/><path d="m7 21.5-4-4 4-4"/><path d="M21 11.5v1a5 5 0 0 1-5 5H3"/>',
 heart:'<path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 5.9-8.5 10.9-8.5 10.9Z"/>',
@@ -304,7 +347,7 @@ const logoSvg=`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" rol
 /* ---------- state ---------- */
 let me=null,myProfile={},view='home',homeTab='foryou',profileUid=null,profileTab='posts',threadId=null,dmUid=null,exploreQ='';
 let posts=[],users={},follows=new Set(),followersOf={},notifs=[],bookmarks=new Set(),liked=new Set(),reposted=new Set(),dmList={},dmMsgs=[];
-let whoCache=null,trendsCache=[];
+let whoCache=null,trendsCache=[],spaces=[];
 const viewed=new Set();let unsubs=[];
 const isMe=uid=>me&&uid===me.uid;
 const uname=u=>(u&&u.name)||'Harbor user';
@@ -410,18 +453,17 @@ function shell(){$('#auth').classList.add('hidden');const a=$('#app');a.classLis
   <button id="acct">${avHtml(myProfile,40)}<span class="mid" style="flex:1;min-width:0"><span class="nm">${esc(uname(myProfile))}${badge(myProfile)}</span><br><span class="hd">${esc(handle(myProfile))}</span></span><span class="chev">${ic('dots')}</span></button>
  </header>
  <main id="center">
-  <div id="mtop"><button data-nav="profile">${avHtml(myProfile,32)}</button><button class="logo" data-nav="home">${logoSvg}</button><button class="iconbtn" id="m-gear">${ic('gear')}</button></div>
+  <div id="mtop"><button data-nav="profile" aria-label="Profile">${avHtml(myProfile,34)}</button><button class="logo" data-nav="home" aria-label="Harbor">${logoSvg}</button><span class="mtop-sp"></span></div>
   <div id="view"></div>
  </main>
  <aside id="right"></aside>
- <nav id="mnav">${[['home','home'],['explore','search'],['notifications','bell'],['messages','mail']].map(([v,i])=>`<button data-nav="${v}">${ic(i,view===v)}${v==='notifications'&&unreadNotifs()?`<span class="dot">${unreadNotifs()}</span>`:''}</button>`).join('')}</nav>
- <button id="fab" aria-label="Compose">${ic('feather')}</button>`;
+ <nav id="mnav">${[['home','home'],['explore','search'],['ai','spark'],['notifications','bell'],['messages','mail']].map(([v,i])=>`<button data-nav="${v}">${ic(i,view===v)}${v==='notifications'&&unreadNotifs()?`<span class="dot">${unreadNotifs()}</span>`:''}</button>`).join('')}</nav>
+ <button id="fab" aria-label="Compose">${ic('plus')}</button>`;
  a.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
  $('#btn-post').onclick=()=>composeDialog();$('#fab').onclick=()=>composeDialog();
  $('#nav-more').onclick=e=>moreMenu(e);$('#acct').onclick=e=>acctMenu(e);
- const g=$('#m-gear');if(g)g.onclick=e=>moreMenu(e);
  renderRight();renderView()}
-function go(v){if(v==='profile'){profileUid=me.uid;profileTab='posts'}
+function go(v){if(v==='ai')return aiDialog();if(v==='profile'){profileUid=me.uid;profileTab='posts'}
  if(v==='messages')dmUid=null;
  view=v;shell();window.scrollTo(0,0);
  if(v==='notifications')markNotifsRead()}
@@ -637,14 +679,71 @@ function renderView(){const v=$('#view');if(!v)return;
 function feedPosts(){let list=posts.filter(p=>!p.replyTo);
  if(homeTab==='following')list=list.filter(p=>isMe(p.uid)||follows.has(p.uid));
  return list}
+function spacesHtml(){const live=spaces.filter(s=>s.live);if(!live.length)return '';
+ return `<div class="spaces-row">${live.map(s=>{const host=users[s.hostUid]||{};
+  const ls=Object.keys(s.listeners||{});
+  return `<button class="space-pill" data-space="${s.id}">
+   <span class="sp-av">${avHtml(host,38,s.hostUid)}</span>
+   <span class="sp-title">${esc(s.title||uname(host))}</span>
+   <span class="sp-live">+${fmtN(ls.length)} <b>LIVE</b><i></i></span>
+   <span class="sp-listeners">${ls.slice(0,3).map(uid=>avHtml(users[uid]||{},34)).join('')}</span>
+  </button>`}).join('')}</div>`}
+function startSpace(){const ov=modal(`<div class="dhead"><button class="iconbtn" id="x-close">${ic('x')}</button><h2>Start a Space</h2></div>
+ <div class="dbody"><p style="color:var(--sec);margin-bottom:16px">Give your Space a title. It will show as LIVE on everyone's home timeline.</p>
+ <input class="field" id="sp-title" placeholder="What do you want to talk about?" maxlength="80">
+ <button class="btn" id="sp-start" style="width:100%">Start now</button></div>`);
+ ov.querySelector('#x-close').onclick=closeModal;
+ ov.querySelector('#sp-start').onclick=async()=>{const title=ov.querySelector('#sp-title').value.trim();
+  if(!title)return toast('Add a title first');
+  try{const r=push(ref(db,'harbor_spaces'));
+   await set(r,{hostUid:me.uid,title,live:true,createdAt:Date.now(),listeners:{[me.uid]:true}});
+   closeModal();toast('Your Space is live');setTimeout(()=>openSpace(r.key),400)}
+  catch{toast('Could not start Space. Check your database rules.')}}}
+function openSpace(id){const s=spaces.find(x=>x.id===id);if(!s)return toast('That Space has ended');
+ const host=users[s.hostUid]||{},ls=Object.keys(s.listeners||{}),joined=ls.includes(me.uid),mine=s.hostUid===me.uid;
+ const ov=modal(`<div class="dhead"><button class="iconbtn" id="x-close">${ic('x')}</button><h2>Space</h2></div>
+ <div class="dbody" style="text-align:center">
+  <div style="display:flex;justify-content:center"><span class="sp-av big">${avHtml(host,72,s.hostUid)}</span></div>
+  <h2 style="margin:16px 0 6px">${esc(s.title||'')}</h2>
+  <p style="color:var(--sec)">${esc(uname(host))} ${esc(handle(host))} · ${fmtN(ls.length)} listening · <b style="color:#f4212e">LIVE</b></p>
+  <button class="btn" id="sp-join" style="width:100%;margin-top:20px">${mine?'End Space':joined?'Leave quietly':'Join Space'}</button>
+ </div>`);
+ ov.querySelector('#x-close').onclick=closeModal;
+ ov.querySelector('#sp-join').onclick=async()=>{try{
+   if(mine)await update(ref(db,`harbor_spaces/${id}`),{live:false,endedAt:Date.now()});
+   else await set(ref(db,`harbor_spaces/${id}/listeners/${me.uid}`),joined?null:true);
+   closeModal();toast(mine?'Space ended':joined?'You left the Space':'You joined the Space')}
+  catch{toast('Could not update Space')}}}
+function createList(){const ov=modal(`<div class="dhead"><button class="iconbtn" id="x-close">${ic('x')}</button><h2>Create a list</h2></div>
+ <div class="dbody"><input class="field" id="list-name" placeholder="List name" maxlength="60">
+ <button class="btn" id="list-save" style="width:100%">Save</button></div>`);
+ ov.querySelector('#x-close').onclick=closeModal;
+ ov.querySelector('#list-save').onclick=async()=>{const name=ov.querySelector('#list-name').value.trim();
+  if(!name)return toast('Add a name first');
+  try{await push(ref(db,`harbor_lists/${me.uid}`),{name,createdAt:Date.now()});
+   closeModal();toast('List created')}catch{toast('Could not create list')}}}
+function aiDialog(){const ov=modal(`<div class="dhead"><button class="iconbtn" id="x-close">${ic('x')}</button><h2>Harbor AI</h2></div>
+ <div class="dbody"><p style="color:var(--sec);margin-bottom:16px">What's happening on Harbor right now:</p>
+ ${trendsCache.length?trendsCache.slice(0,5).map(x=>`<button class="row" data-aitrend="${esc(x.tag)}" style="width:100%;text-align:left;background:none;border:0;color:var(--text);cursor:pointer"><small>Trending on Harbor</small><b>#${esc(x.tag)}</b><small>${fmtN(x.n)} posts</small></button>`).join(''):'<p>No trends yet. Post with a hashtag to start one.</p>'}
+ </div>`);
+ ov.querySelector('#x-close').onclick=closeModal;
+ ov.querySelectorAll('[data-aitrend]').forEach(b=>b.onclick=()=>{closeModal();exploreQ='#'+b.dataset.aitrend;view='explore';shell()})}
 function vHome(v){v.innerHTML=`<div class="chead"><div class="tabs">
- <button class="tab ${homeTab==='foryou'?'on':''}" data-tab="foryou">For you</button>
- <button class="tab ${homeTab==='following'?'on':''}" data-tab="following">Following</button></div></div>
+ <button class="tab ${homeTab==='foryou'?'on':''}" data-tab="foryou">For you ${ic('chev')}</button>
+ <button class="tab ${homeTab==='following'?'on':''}" data-tab="following">Following</button>
+ <button class="tab-plus" id="tab-plus" aria-label="More timelines">${ic('plus')}</button></div></div>
+ ${spacesHtml()}
  ${composerHtml('home')}
  <div id="feed">${feedPosts().length?feedPosts().map(p=>postHtml(p)).join(''):
   `<div class="empty"><h2>${homeTab==='following'?'Welcome to Harbor!':'Nothing here yet'}</h2>
    <p>${homeTab==='following'?'This is the best place to see what’s happening in your world. Find some people to follow now.':'When people post, their posts will show up here. Be the first to post.'}</p></div>`}</div>`;
  v.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{homeTab=b.dataset.tab;renderView()});
+ const tp=v.querySelector('#tab-plus');if(tp)tp.onclick=e=>{const r=e.currentTarget.getBoundingClientRect();
+  menu(r.left-180,r.bottom+6,[
+   {label:'Start a Space',icon:'bell',fn:startSpace},
+   {label:'Create a list',icon:'bmk',fn:createList},
+   {label:'Create post',icon:'feather',fn:()=>composeDialog()}])};
+ v.querySelectorAll('[data-space]').forEach(b=>b.onclick=()=>openSpace(b.dataset.space));
  bindComposer('home');bindPosts(v)}
 async function vExplore(v){v.innerHTML=`<div class="chead"><div style="padding:6px 16px">
  <div class="search" style="margin:0">${ic('search')}<input id="x-search" placeholder="Search" value="${esc(exploreQ)}"></div></div></div>
@@ -900,6 +999,11 @@ function startListeners(){unsubs.forEach(u=>{try{u()}catch{}});unsubs=[];
   if(!s.exists())return;const list=[];s.forEach(c=>list.push({tag:c.val().tag||c.key,n:c.val().count||0}));
   trendsCache=list.sort((a,b)=>b.n-a.n);
   if(!$('#app').classList.contains('hidden')&&!['TEXTAREA','INPUT'].includes(document.activeElement.tagName))renderRight()}));
+ unsubs.push(onValue(query(ref(db,'harbor_spaces'),orderByChild('createdAt'),limitToLast(20)),async s=>{
+  spaces=[];s.forEach(c=>spaces.push({id:c.key,...c.val()}));
+  spaces=spaces.filter(x=>x.live).sort((a,b)=>b.createdAt-a.createdAt);
+  await loadUsers(spaces.flatMap(x=>[x.hostUid,...Object.keys(x.listeners||{})]));
+  if(view==='home'&&!$('#app').classList.contains('hidden')&&!['TEXTAREA','INPUT'].includes(document.activeElement.tagName))renderView()}));
  refreshMyStates()}
 /* ---------- init ---------- */
 document.documentElement.dataset.theme=localStorage.getItem('harbor-theme')||'dark';
