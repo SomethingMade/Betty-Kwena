@@ -2,17 +2,17 @@
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Harbor</title><meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='12' fill='%231d9bf0'/><path d='M12 4v13M7 9h10M5 14c0 4 3 6 7 6s7-2 7-6M5 14l-1.5 2M5 14l2.5.5M19 14l1.5 2M19 14l-2.5.5' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round'/><circle cx='12' cy='4' r='1.6' fill='none' stroke='white' stroke-width='1.6'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='45' fill='%23FFF'/><path transform='translate(-15.5 -15.7) scale(.445)' d='M130 110C195 93 257 112 299 151C325 176 340 211 341 246L293 202C270 179 242 158 211 155C192 153 174 155 158 161C174 176 187 188 196 198C173 214 153 237 148 267C141 313 172 354 214 365C248 374 280 363 310 348L391 313L428 350L337 353C320 354 309 366 308 383C308 396 312 407 320 420L257 420C195 420 139 388 116 331C91 270 111 209 159 171Z' fill='%231745FF'/></svg>"><circle cx='12' cy='12' r='12' fill='%231d9bf0'/><path d='M12 4v13M7 9h10M5 14c0 4 3 6 7 6s7-2 7-6M5 14l-1.5 2M5 14l2.5.5M19 14l1.5 2M19 14l-2.5.5' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round'/><circle cx='12' cy='4' r='1.6' fill='none' stroke='white' stroke-width='1.6'/></svg>">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{scrollbar-color:#3e4144 transparent}
-:root{--accent:#1d9bf0;--accent-h:#1a8cd8;--pink:#f91880;--green:#00ba7c;--red:#f4212e}
+:root{--accent:#1745ff;--accent-h:#1238d6;--pink:#f91880;--green:#00ba7c;--red:#f4212e}
 [data-theme=dark]{--bg:#000;--text:#e7e9ea;--sec:#71767b;--border:#2f3336;--hover:rgba(231,233,234,.03);--hover2:rgba(231,233,234,.1);--card:#16181c;--input:#202327;--modal:#000;--shadow:rgba(255,255,255,.2) 0 0 15px,rgba(255,255,255,.15) 0 0 3px 1px}
 [data-theme=light]{--bg:#fff;--text:#0f1419;--sec:#536471;--border:#eff3f4;--hover:rgba(15,20,25,.03);--hover2:rgba(15,20,25,.1);--card:#f7f9f9;--input:#eff3f4;--modal:#fff;--shadow:rgba(101,119,134,.2) 0 0 15px,rgba(101,119,134,.15) 0 0 3px 1px}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:var(--accent);text-decoration:none}
 .hidden{display:none!important}svg{display:block}.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic.fill{fill:currentColor;stroke:none}.badge{width:18px;height:18px;flex:none;display:inline-block;vertical-align:-3px;margin-left:2px}
-.av{border-radius:50%;object-fit:cover;flex:none;background:linear-gradient(135deg,#1d9bf0,#7856ff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}
+.av{border-radius:50%;object-fit:cover;flex:none;background:linear-gradient(135deg,#1745ff,#7856ff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
 .btn{background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:0 20px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
 .btn:hover{background:var(--accent-h)}.btn:disabled{opacity:.5;cursor:default}
@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 #side{width:275px;flex:none;padding:0 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;overflow-y:auto;scrollbar-width:none}
 #side::-webkit-scrollbar{display:none}
 .logo{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:2px 0 4px;color:var(--text)}
-.logo:hover{background:rgba(29,155,240,.1)}.logo svg{width:32px;height:32px}
+.logo:hover{background:rgba(23,69,255,.1)}.logo svg{width:32px;height:32px}
 .navitem{display:flex;align-items:center;gap:20px;padding:12px;border-radius:999px;font-size:20px;width:fit-content;max-width:100%;position:relative;text-align:left}
 .navitem:hover{background:var(--hover2)}.navitem.on{font-weight:800}
 .navitem .dot{position:absolute;top:6px;left:30px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:1px solid var(--bg)}
@@ -64,7 +64,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 .cprev button{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(15,20,25,.75);color:#fff;font-size:16px}
 .cbar{display:flex;align-items:center;border-top:1px solid var(--border);padding-top:12px;gap:2px}
 .cbar .tool{width:36px;height:36px;border-radius:50%;color:var(--accent);display:flex;align-items:center;justify-content:center}
-.cbar .tool:hover{background:rgba(29,155,240,.1)}.cbar .tool .ic{width:20px;height:20px}
+.cbar .tool:hover{background:rgba(23,69,255,.1)}.cbar .tool .ic{width:20px;height:20px}
 .ring{width:30px;height:30px;margin-left:auto;position:relative}
 .ring svg{transform:rotate(-90deg)}.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--sec)}
 .ring.over span{color:var(--red)}
@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 .phead .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phead .hd{color:var(--sec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phead .dotsep{color:var(--sec)}.phead .more{margin-left:auto;color:var(--sec);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
-.phead .more:hover{background:rgba(29,155,240,.1);color:var(--accent)}.phead .more .ic{width:18px;height:18px}
+.phead .more:hover{background:rgba(23,69,255,.1);color:var(--accent)}.phead .more .ic{width:18px;height:18px}
 .ptext{font-size:15px;line-height:20px;white-space:pre-wrap;word-break:break-word;margin-top:1px}
 .ptext .tag{color:var(--accent)}
 .pmedia{margin-top:12px;border:1px solid var(--border);border-radius:16px;overflow:hidden}
@@ -87,17 +87,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 .act{display:flex;align-items:center;gap:2px;color:var(--sec);font-size:13px}
 .act i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;transition:.2s}
 .act .ic{width:18px;height:18px}
-.act.reply:hover,.act.views:hover,.act.share:hover{color:var(--accent)}.act.reply:hover i,.act.views:hover i,.act.share:hover i{background:rgba(29,155,240,.1)}
+.act.reply:hover,.act.views:hover,.act.share:hover{color:var(--accent)}.act.reply:hover i,.act.views:hover i,.act.share:hover i{background:rgba(23,69,255,.1)}
 .act.repost:hover,.act.repost.on{color:var(--green)}.act.repost:hover i{background:rgba(0,186,124,.1)}
 .act.like:hover,.act.like.on{color:var(--pink)}.act.like:hover i{background:rgba(249,24,128,.1)}
-.act.bmk:hover,.act.bmk.on{color:var(--accent)}.act.bmk:hover i{background:rgba(29,155,240,.1)}
+.act.bmk:hover,.act.bmk.on{color:var(--accent)}.act.bmk:hover i{background:rgba(23,69,255,.1)}
 .empty{padding:32px 32px;text-align:left;max-width:400px;margin:0 auto}
 .empty h2{font-size:31px;font-weight:800;line-height:36px;margin-bottom:8px}
 .empty p{color:var(--sec);font-size:15px;line-height:20px}
 .spin{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;margin:40px auto;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* profile */
-.cover{height:200px;background:linear-gradient(135deg,#1d9bf0,#7856ff 60%,#f91880);background-size:cover;background-position:center}
+.cover{height:200px;background:linear-gradient(135deg,#1745ff,#7856ff 60%,#f91880);background-size:cover;background-position:center}
 .pinfo{padding:12px 16px 0;position:relative}
 .pinfo .av{width:133px;height:133px;margin-top:-66px;border:4px solid var(--bg);font-size:48px}
 .pinfo .pbtn{position:absolute;right:16px;top:12px}
@@ -178,11 +178,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signOut,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,FacebookAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-import {getDatabase,ref,onValue,get,push,set,update,query,orderByChild,orderByKey,limitToLast,limitToFirst,startAt,endAt,increment,serverTimestamp,remove} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+import {getDatabase,ref,onValue,get,push,set,update,query,orderByChild,orderByKey,limitToLast,limitToFirst,startAt,endAt,equalTo,increment,serverTimestamp,remove} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 import {getStorage,ref as sRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-storage.js";
 /* Harbor — same Firebase project/config as your existing app */
 const app=initializeApp({apiKey:"AIzaSyBQSPwpVbGrdCuOoyitAeWQHIeipj2MgIY",authDomain:"newstart-64c43.firebaseapp.com",databaseURL:"https://newstart-64c43-default-rtdb.firebaseio.com",projectId:"newstart-64c43",storageBucket:"newstart-64c43.firebasestorage.app",messagingSenderId:"941619830061",appId:"1:941619830061:web:de9e0f791eb8f6eacf87a4"});
 const auth=getAuth(app),db=getDatabase(app),storage=getStorage(app);
+/* Everything lives in Firebase nodes (same project as your Haba app):
+   users, usernames, harbor_posts, harbor_user_posts, harbor_likes,
+   harbor_reposts, harbor_user_reposts, harbor_follows, harbor_followers,
+   harbor_notifications, harbor_bookmarks, harbor_trends,
+   harbor_dms, harbor_user_dms. Media: harbor_media/, harbor_covers/,
+   profile_photos/ in Storage. No local/demo data. */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
@@ -226,11 +232,12 @@ check:'<path d="m4.5 12.5 5 5 10-11"/>',
 link:'<path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
 eye:'<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'};
 const ic=(n,fill)=>`<svg class="ic${fill?' fill':''}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
-const BADGE='<svg class="badge" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1.7 14.5 4l3.3-.5 1 3.2 3 1.5-1.3 3.1 1.3 3.1-3 1.5-1 3.2-3.3-.5L12 22.3 9.5 20l-3.3.5-1-3.2-3-1.5L3.5 12.7 2.2 9.6l3-1.5 1-3.2 3.3.5Z"/><path fill="#fff" d="m10.6 15.6-2.7-2.7 1.3-1.3 1.4 1.4 4.2-4.2 1.3 1.3Z"/></svg>';
-const GBADGE=BADGE.replace('#1d9bf0','#e2b719');
-const logoSvg=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P.logo}</svg>`;
+const BADGE='<svg class="badge" viewBox="0 0 24 24"><path fill="#1745ff" d="M12 1.7 14.5 4l3.3-.5 1 3.2 3 1.5-1.3 3.1 1.3 3.1-3 1.5-1 3.2-3.3-.5L12 22.3 9.5 20l-3.3.5-1-3.2-3-1.5L3.5 12.7 2.2 9.6l3-1.5 1-3.2 3.3.5Z"/><path fill="#fff" d="m10.6 15.6-2.7-2.7 1.3-1.3 1.4 1.4 4.2-4.2 1.3 1.3Z"/></svg>';
+const GBADGE=BADGE.replace('#1745ff','#e2b719');
+const HABA_LOGO_PATH='M130 110C195 93 257 112 299 151C325 176 340 211 341 246L293 202C270 179 242 158 211 155C192 153 174 155 158 161C174 176 187 188 196 198C173 214 153 237 148 267C141 313 172 354 214 365C248 374 280 363 310 348L391 313L428 350L337 353C320 354 309 366 308 383C308 396 312 407 320 420L257 420C195 420 139 388 116 331C91 270 111 209 159 171Z';
+const logoSvg=`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harbor"><path transform="translate(-38.6 -38.9) scale(.534)" d="${HABA_LOGO_PATH}" fill="#1745ff"/></svg>`;
 /* ---------- state ---------- */
-let me=null,myProfile={},demo=false,view='home',homeTab='foryou',profileUid=null,profileTab='posts',threadId=null,dmUid=null,exploreQ='';
+let me=null,myProfile={},view='home',homeTab='foryou',profileUid=null,profileTab='posts',threadId=null,dmUid=null,exploreQ='';
 let posts=[],users={},follows=new Set(),followersOf={},notifs=[],bookmarks=new Set(),liked=new Set(),reposted=new Set(),dmList={},dmMsgs=[];
 let whoCache=null,trendsCache=[];
 const viewed=new Set();let unsubs=[];
@@ -245,7 +252,6 @@ function linkify(text){return esc(text).replace(/(https?:\/\/[^\s<]+)/g,'<a href
  .replace(/(^|\s)#([\p{L}\p{N}_]+)/gu,'$1<a href="#" class="tag" data-tag="$2">#$2</a>')
  .replace(/(^|\s)@([a-zA-Z0-9_]{2,20})/g,'$1<a href="#" class="tag" data-mention="$2">@$2</a>')}
 async function loadUser(uid){if(!uid)return null;if(users[uid])return users[uid];
- if(demo)return users[uid]||null;
  try{const s=await get(ref(db,`users/${uid}`));users[uid]=s.exists()?s.val():{name:'Harbor user'};return users[uid]}
  catch{return users[uid]={name:'Harbor user'}}}
 async function loadUsers(uids){await Promise.all([...new Set(uids)].map(loadUser))}
@@ -264,7 +270,7 @@ function menuOutside(e){if(!e.target.closest('#menu'))closeMenu()}
 function closeMenu(){const m=$('#menu');if(m)m.remove();document.removeEventListener('mousedown',menuOutside)}
 /* ---------- auth screen ---------- */
 function showAuth(){$('#app').classList.add('hidden');const a=$('#auth');a.classList.remove('hidden');
- a.innerHTML=`<div class="wrap"><div class="biglogo">${logoSvg}</div>
+ a.innerHTML=`<div class="wrap"><div class="biglogo"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Harbor"><rect width="200" height="200" rx="45" fill="#FFF"/><path transform="translate(-15.5 -15.7) scale(.445)" d="${HABA_LOGO_PATH}" fill="#1745ff"/></svg></div>
  <div class="panel"><h1>Happening now</h1><h2>Join Harbor today.</h2>
  <button class="btn white abtn" id="a-fb">Continue with Facebook</button>
  <div class="or">or</div>
@@ -272,11 +278,10 @@ function showAuth(){$('#app').classList.add('hidden');const a=$('#auth');a.class
  <p class="terms">By signing up, you agree to the Terms of Service and Privacy Policy, including Cookie Use.</p>
  <h3>Already have an account?</h3>
  <button class="btn outline abtn" id="a-signin" style="color:var(--accent)">Sign in</button>
- <button class="linkbtn" id="a-preview">Preview Harbor without an account</button>
  </div></div>
  <footer><span>About</span><span>Help Center</span><span>Terms of Service</span><span>Privacy Policy</span><span>Cookie Policy</span><span>Accessibility</span><span>© 2026 Harbor</span></footer>`;
  $('#a-signup').onclick=()=>authDialog('signup');$('#a-signin').onclick=()=>authDialog('signin');
- $('#a-fb').onclick=fbLogin;$('#a-preview').onclick=startDemo}
+ $('#a-fb').onclick=fbLogin}
 function authDialog(mode){const su=mode==='signup';
  const ov=modal(`<div class="dhead"><button class="iconbtn" id="d-x">✕</button><div class="logo">${logoSvg}</div><span style="width:36px"></span></div>
  <div class="dbody"><h2>${su?'Create your account':'Sign in to Harbor'}</h2>
@@ -368,7 +373,7 @@ function acctMenu(e){const r=e.currentTarget.getBoundingClientRect();
 function toggleTheme(){const d=document.documentElement;
  d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';
  localStorage.setItem('harbor-theme',d.dataset.theme)}
-async function logout(){if(demo){demo=false;me=null;showAuth();return}
+async function logout(){
  try{await signOut(auth)}catch{toast('Could not log out')}}
 /* ---------- right rail ---------- */
 async function renderRight(){const r=$('#right');if(!r)return;
@@ -393,7 +398,6 @@ function bindPeople(root){root.querySelectorAll('[data-profile]').forEach(el=>el
   if(e.target.closest('[data-follow]'))return;openProfile(el.dataset.profile)});
  root.querySelectorAll('[data-follow]').forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFollow(b.dataset.follow)})}
 async function whoToFollow(){if(whoCache)return whoCache;
- if(demo){whoCache=Object.entries(users).filter(([uid])=>uid!==me.uid).map(([uid,u])=>({uid,...u}));return whoCache}
  try{const s=await get(query(ref(db,'usernames'),orderByKey(),limitToFirst(40)));
   const uids=[];s.forEach(c=>{if(typeof c.val()==='string'&&c.val()!==me.uid&&!follows.has(c.val()))uids.push(c.val())});
   await loadUsers(uids);whoCache=uids.map(uid=>({uid,...users[uid]}));return whoCache}
@@ -448,9 +452,6 @@ async function prepImage(file){if(!file.type.startsWith('image'))return file;
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(r,'image/jpeg',.88))}catch{return file}}
 async function createPost(text,file,replyTo){
- if(demo){const p={id:'d'+Date.now(),uid:me.uid,text,mediaURL:file?URL.createObjectURL(file):'',mediaType:file&&file.type.startsWith('video')?'video':'image',createdAt:Date.now(),replyTo:replyTo||null,likeCount:0,repostCount:0,replyCount:0,viewCount:0};
-  posts.unshift(p);if(replyTo){const par=posts.find(x=>x.id===replyTo);if(par)par.replyCount=(par.replyCount||0)+1}
-  computeTrends();toast('Your post was sent.');return true}
  try{let mediaURL='',mediaType='';
   if(file){const blob=await prepImage(file),ext=file.type.startsWith('video')?'mp4':'jpg';
    const snap=await uploadBytes(sRef(storage,`harbor_media/${me.uid}/${Date.now()}.${ext}`),blob,{contentType:file.type.startsWith('video')?file.type:'image/jpeg'});
@@ -460,6 +461,9 @@ async function createPost(text,file,replyTo){
   const data={uid:me.uid,text,mediaURL,mediaType,createdAt:Date.now(),replyTo:replyTo||null,
    replyToUid:parent?parent.uid:null,likeCount:0,repostCount:0,replyCount:0,viewCount:0};
   const upd={};upd[`harbor_posts/${postRef.key}`]=data;upd[`harbor_user_posts/${me.uid}/${postRef.key}`]=true;
+  [...new Set((text.match(/#([\p{L}\p{N}_]+)/gu)||[]).map(h=>h.slice(1)))].forEach(tag=>{
+   const k=tag.toLowerCase();upd[`harbor_trends/${k}/tag`]=tag;
+   upd[`harbor_trends/${k}/count`]=increment(1);upd[`harbor_trends/${k}/lastAt`]=Date.now()});
   if(parent){upd[`harbor_posts/${parent.id}/replyCount`]=increment(1);
    if(parent.uid!==me.uid){const nk=push(ref(db,`harbor_notifications/${parent.uid}`)).key;
     upd[`harbor_notifications/${parent.uid}/${nk}`]={type:'reply',fromUid:me.uid,postId:postRef.key,text:text.slice(0,120),createdAt:Date.now(),read:false}}}
@@ -504,7 +508,6 @@ function postMenu(id,btn){const p=posts.find(x=>x.id===id);if(!p)return;const r=
 async function copyPostLink(id){const url=location.origin+location.pathname+'#post/'+id;
  try{if(navigator.share){await navigator.share({url});return}await navigator.clipboard.writeText(url);toast('Copied to clipboard')}catch{}}
 async function deletePost(p){if(!confirm('Delete post? This can’t be undone.'))return;
- if(demo){posts=posts.filter(x=>x.id!==p.id);renderView();toast('Your post was deleted.');return}
  try{const upd={};upd[`harbor_posts/${p.id}`]=null;upd[`harbor_user_posts/${me.uid}/${p.id}`]=null;
   if(p.replyTo)upd[`harbor_posts/${p.replyTo}/replyCount`]=increment(-1);
   await update(ref(db),upd);toast('Your post was deleted.');if(view==='thread')go('home')}
@@ -515,7 +518,7 @@ async function postAction(act,id,btn){const p=posts.find(x=>x.id===id);if(!p)ret
  if(act==='share'){copyPostLink(id);return}
  if(act==='like'){const on=!liked.has(id);on?liked.add(id):liked.delete(id);
   p.likeCount=Math.max(0,(p.likeCount||0)+(on?1:-1));refreshPost(id);
-  if(!demo)try{const upd={};upd[`harbor_likes/${id}/${me.uid}`]=on?true:null;
+  try{const upd={};upd[`harbor_likes/${id}/${me.uid}`]=on?true:null;
    upd[`harbor_posts/${id}/likeCount`]=increment(on?1:-1);
    if(on&&p.uid!==me.uid){const nk=push(ref(db,`harbor_notifications/${p.uid}`)).key;
     upd[`harbor_notifications/${p.uid}/${nk}`]={type:'like',fromUid:me.uid,postId:id,text:(p.text||'').slice(0,120),createdAt:Date.now(),read:false}}
@@ -523,7 +526,7 @@ async function postAction(act,id,btn){const p=posts.find(x=>x.id===id);if(!p)ret
  if(act==='repost'){const on=!reposted.has(id);on?reposted.add(id):reposted.delete(id);
   p.repostCount=Math.max(0,(p.repostCount||0)+(on?1:-1));refreshPost(id);
   if(on)toast('Reposted to your followers');
-  if(!demo)try{const upd={};upd[`harbor_reposts/${id}/${me.uid}`]=on?{at:Date.now()}:null;
+  try{const upd={};upd[`harbor_reposts/${id}/${me.uid}`]=on?{at:Date.now()}:null;
    upd[`harbor_user_reposts/${me.uid}/${id}`]=on?Date.now():null;
    upd[`harbor_posts/${id}/repostCount`]=increment(on?1:-1);
    if(on&&p.uid!==me.uid){const nk=push(ref(db,`harbor_notifications/${p.uid}`)).key;
@@ -531,7 +534,7 @@ async function postAction(act,id,btn){const p=posts.find(x=>x.id===id);if(!p)ret
    await update(ref(db),upd)}catch{toast('Could not repost')}return}
  if(act==='bmk'){const on=!bookmarks.has(id);on?bookmarks.add(id):bookmarks.delete(id);refreshPost(id);
   toast(on?'Added to your Bookmarks':'Removed from your Bookmarks');
-  if(!demo)try{await set(ref(db,`harbor_bookmarks/${me.uid}/${id}`),on?true:null)}catch{}}}
+  try{await set(ref(db,`harbor_bookmarks/${me.uid}/${id}`),on?true:null)}catch{}}}
 function refreshPost(id){const p=posts.find(x=>x.id===id);if(!p)return;
  $$(`[data-post="${id}"]`).forEach(el=>{const wrap=document.createElement('div');wrap.innerHTML=postHtml(p,{big:view==='thread'&&threadId===id});
   const fresh=wrap.querySelector('.post');el.replaceWith(fresh);bindPosts(fresh.parentNode||document)})}
@@ -539,7 +542,6 @@ async function toggleFollow(uid){if(isMe(uid))return;const on=!follows.has(uid);
  on?follows.add(uid):follows.delete(uid);whoCache=null;
  if(followersOf[uid]!=null)followersOf[uid]+=on?1:-1;
  renderView();renderRight();
- if(demo)return;
  try{const upd={};upd[`harbor_follows/${me.uid}/${uid}`]=on?true:null;
   upd[`harbor_followers/${uid}/${me.uid}`]=on?true:null;
   if(on){const nk=push(ref(db,`harbor_notifications/${uid}`)).key;
@@ -549,16 +551,22 @@ function openProfile(uid){profileUid=uid;profileTab='posts';view='profile';shell
 async function openByUsername(name){name=name.toLowerCase();
  const hit=Object.entries(users).find(([,u])=>u.username===name);
  if(hit)return openProfile(hit[0]);
- if(demo)return toast('Account not found');
  try{const s=await get(ref(db,`usernames/${name}`));
   if(s.exists()){await loadUser(s.val());openProfile(s.val())}else toast('Account not found')}catch{toast('Account not found')}}
 function openThread(id,focus){threadId=id;view='thread';shell();window.scrollTo(0,0);
- if(!demo&&!viewed.has(id)){viewed.add(id);
+ if(!viewed.has(id)){viewed.add(id);
   update(ref(db),{[`harbor_posts/${id}/viewCount`]:increment(1)}).catch(()=>{})}
  if(focus)setTimeout(()=>{const t=$('#c-reply');if(t)t.focus()},80)}
 
 
 /* ---------- views ---------- */
+const fetchedThreads=new Set();
+async function loadPostsByIds(ids){const missing=[...new Set(ids)].filter(id=>id&&!posts.some(p=>p.id===id));
+ if(!missing.length)return;
+ const snaps=await Promise.all(missing.map(id=>get(ref(db,`harbor_posts/${id}`)).catch(()=>null)));
+ snaps.forEach((s,i)=>{if(s&&s.exists())posts.push({id:missing[i],...s.val()})});
+ posts.sort((a,b)=>b.createdAt-a.createdAt);
+ await loadUsers(posts.map(p=>p.uid))}
 function renderView(){const v=$('#view');if(!v)return;
  ({home:vHome,explore:vExplore,notifications:vNotifs,messages:vMessages,bookmarks:vBookmarks,profile:vProfile,thread:vThread}[view]||vHome)(v)}
 function feedPosts(){let list=posts.filter(p=>!p.replyTo);
@@ -590,7 +598,7 @@ async function exploreBody(){const b=$('#x-body');if(!b)return;const q=exploreQ.
  const tag=q.replace(/^#/,'');
  const foundPosts=posts.filter(p=>(p.text||'').toLowerCase().includes(q)||(p.text||'').toLowerCase().includes('#'+tag));
  let people=[];
- if(!demo&&!q.startsWith('#')){try{const s=await get(query(ref(db,'usernames'),orderByKey(),startAt(tag.replace(/^@/,'' )),endAt(tag.replace(/^@/,'' )+'\uf8ff'),limitToFirst(10)));
+ if(!q.startsWith('#')){try{const s=await get(query(ref(db,'usernames'),orderByKey(),startAt(tag.replace(/^@/,'' )),endAt(tag.replace(/^@/,'' )+'\uf8ff'),limitToFirst(10)));
    const uids=[];s.forEach(c=>{if(typeof c.val()==='string')uids.push(c.val())});
    await loadUsers(uids);people=uids.map(uid=>({uid,...users[uid]}))}catch{}}
  else people=Object.entries(users).filter(([,u])=>(u.name||'').toLowerCase().includes(tag)||(u.username||'').includes(tag)).map(([uid,u])=>({uid,...u}));
@@ -612,10 +620,12 @@ function vNotifs(v){const icon={like:['heart','var(--pink)'],repost:['repost','v
  v.querySelectorAll('[data-npost]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-profile]'))return;
   if(el.dataset.npost&&posts.some(p=>p.id===el.dataset.npost))openThread(el.dataset.npost);
   else openProfile(el.dataset.nuid)})}
-async function markNotifsRead(){if(demo)return;const upd={};let any=false;
+async function markNotifsRead(){const upd={};let any=false;
  notifs.forEach(n=>{if(!n.read){upd[`harbor_notifications/${me.uid}/${n.id}/read`]=true;n.read=true;any=true}});
  if(any){try{await update(ref(db),upd)}catch{}setTimeout(shell,600)}}
-function vBookmarks(v){const list=posts.filter(p=>bookmarks.has(p.id));
+async function vBookmarks(v){await loadPostsByIds([...bookmarks]);
+ if(view!=='bookmarks')return;
+ const list=posts.filter(p=>bookmarks.has(p.id));
  v.innerHTML=`<div class="chead"><div class="hbar"><div><h1>Bookmarks</h1><small>${esc(handle(myProfile))}</small></div></div></div>
  ${list.length?list.map(p=>postHtml(p)).join(''):
  `<div class="empty"><h2>Save posts for later</h2><p>Bookmark posts to easily find them again in the future.</p></div>`}`;
@@ -624,9 +634,11 @@ async function vProfile(v){const uid=profileUid||me.uid;
  v.innerHTML='<div class="spin"></div>';await loadUser(uid);
  if(view!=='profile'||profileUid!==uid)return;
  const u=users[uid]||{};let followingN=0,followerN=0;
- if(demo){followingN=uid===me.uid?follows.size:3;followerN=followersOf[uid]||0}
- else try{const [a,b]=await Promise.all([get(ref(db,`harbor_follows/${uid}`)),get(ref(db,`harbor_followers/${uid}`))]);
+ try{const [a,b]=await Promise.all([get(ref(db,`harbor_follows/${uid}`)),get(ref(db,`harbor_followers/${uid}`))]);
   followingN=a.size;followerN=b.size;followersOf[uid]=followerN}catch{}
+ try{const ids=await get(ref(db,`harbor_user_posts/${uid}`));
+  if(ids.exists()){const list=[];ids.forEach(c=>list.push(c.key));await loadPostsByIds(list)}}catch{}
+ if(view!=='profile'||profileUid!==uid)return;
  const mine=posts.filter(p=>p.uid===uid);
  const tabPosts=profileTab==='posts'?mine.filter(p=>!p.replyTo)
   :profileTab==='replies'?mine
@@ -656,7 +668,12 @@ async function vProfile(v){const uid=profileUid||me.uid;
  v.querySelectorAll('[data-ptab]').forEach(b=>b.onclick=()=>{profileTab=b.dataset.ptab;renderView()});
  bindPosts(v)}
 function vThread(v){const p=posts.find(x=>x.id===threadId);
- if(!p){v.innerHTML=`<div class="chead"><div class="hbar"><button class="iconbtn" onclick="history.back()">${ic('back')}</button><h1>Post</h1></div></div>
+ if(p&&!fetchedThreads.has(p.id)){fetchedThreads.add(p.id);
+  get(query(ref(db,'harbor_posts'),orderByChild('replyTo'),equalTo(p.id)))
+   .then(async s=>{const ids=[];s.forEach(c=>ids.push(c.key));
+    const before=posts.length;await loadPostsByIds(ids);
+    if(posts.length!==before&&view==='thread'&&threadId===p.id)renderView()}).catch(()=>{})}
+ if(!p){loadPostsByIds([threadId]).then(()=>{if(view==='thread'&&posts.some(x=>x.id===threadId))renderView()});v.innerHTML=`<div class="chead"><div class="hbar"><button class="iconbtn" onclick="history.back()">${ic('back')}</button><h1>Post</h1></div></div>
   <div class="empty"><h2>This post doesn’t exist</h2><p>It may have been deleted.</p></div>`;return}
  const replies=posts.filter(x=>x.replyTo===p.id).sort((a,b)=>a.createdAt-b.createdAt);
  v.innerHTML=`<div class="chead"><div class="hbar"><button class="iconbtn" id="t-back">${ic('back')}</button><h1>Post</h1></div></div>
@@ -694,7 +711,6 @@ function newMessageDialog(){const ov=modal(`<div class="dhead"><button class="ic
  whoToFollow().then(show);
  let deb;q.addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(async()=>{
   const s=q.value.trim().toLowerCase().replace(/^@/,'');if(!s)return whoToFollow().then(show);
-  if(demo)return show(Object.entries(users).filter(([uid,u])=>uid!==me.uid&&((u.name||'').toLowerCase().includes(s)||(u.username||'').includes(s))).map(([uid,u])=>({uid,...u})));
   try{const sn=await get(query(ref(db,'usernames'),orderByKey(),startAt(s),endAt(s+'\uf8ff'),limitToFirst(10)));
    const uids=[];sn.forEach(c=>{if(typeof c.val()==='string'&&c.val()!==me.uid)uids.push(c.val())});
    await loadUsers(uids);show(uids.map(uid=>({uid,...users[uid]})))}catch{}},300)});
@@ -702,7 +718,6 @@ function newMessageDialog(){const ov=modal(`<div class="dhead"><button class="ic
 const dmThreadId=(a,b)=>[a,b].sort().join('_');
 let dmUnsub=null;
 async function openDm(uid){dmUid=uid;await loadUser(uid);view='messages';shell();
- if(demo){dmMsgs=dmMsgs.filter(m=>m.thread===dmThreadId(me.uid,uid));renderView();return}
  if(dmUnsub)dmUnsub();
  dmUnsub=onValue(query(ref(db,`harbor_dms/${dmThreadId(me.uid,uid)}/messages`),limitToLast(100)),s=>{
   dmMsgs=[];s.forEach(c=>dmMsgs.push({id:c.key,...c.val()}));
@@ -720,8 +735,6 @@ function vDmChat(v){const u=users[dmUid]||{};
  $('#dm-back').onclick=()=>{dmUid=null;if(dmUnsub){dmUnsub();dmUnsub=null}renderView()};
  bindPosts(v);
  const inp=$('#dm-in'),send=async()=>{const text=inp.value.trim();if(!text)return;inp.value='';
-  if(demo){dmMsgs.push({id:'m'+Date.now(),uid:me.uid,text,createdAt:Date.now(),thread:dmThreadId(me.uid,dmUid)});
-   dmList[dmUid]={lastText:text,lastAt:Date.now()};renderView();return}
   try{const tid=dmThreadId(me.uid,dmUid),mk=push(ref(db,`harbor_dms/${tid}/messages`)).key,now=Date.now();
    const upd={};upd[`harbor_dms/${tid}/messages/${mk}`]={uid:me.uid,text,createdAt:now};
    upd[`harbor_user_dms/${me.uid}/${dmUid}`]={lastText:text,lastAt:now};
@@ -760,16 +773,14 @@ function editProfile(){let photoFile=null,coverFile=null;
   const up={name:ov.querySelector('#ep-name').value.trim()||myProfile.name,
    bio:ov.querySelector('#ep-bio').value.trim(),location:ov.querySelector('#ep-loc').value.trim(),
    website:ov.querySelector('#ep-web').value.trim()};
-  try{if(!demo){
+  try{
     if(photoFile){const blob=await prepImage(photoFile);
      const s=await uploadBytes(sRef(storage,`profile_photos/${me.uid}/${Date.now()}.jpg`),blob,{contentType:'image/jpeg'});
      up.photoURL=await getDownloadURL(s.ref)}
     if(coverFile){const blob=await prepImage(coverFile);
      const s=await uploadBytes(sRef(storage,`harbor_covers/${me.uid}/${Date.now()}.jpg`),blob,{contentType:'image/jpeg'});
      up.coverURL=await getDownloadURL(s.ref)}
-    await update(ref(db,`users/${me.uid}`),up)}
-   else{if(photoFile)up.photoURL=URL.createObjectURL(photoFile);
-    if(coverFile)up.coverURL=URL.createObjectURL(coverFile)}
+    await update(ref(db,`users/${me.uid}`),up);
    myProfile={...myProfile,...up};users[me.uid]=myProfile;
    closeModal();shell();toast('Profile updated')}
   catch(err){console.error(err);btn.disabled=false;
@@ -796,7 +807,7 @@ function computeTrends(){const map={};
  posts.forEach(p=>{((p.text||'').match(/#([\p{L}\p{N}_]+)/gu)||[]).forEach(h=>{
   const tag=h.slice(1);map[tag]=(map[tag]||0)+1})});
  trendsCache=Object.entries(map).map(([tag,n])=>({tag,n})).sort((a,b)=>b.n-a.n)}
-async function refreshMyStates(){if(demo)return;
+async function refreshMyStates(){
  try{const [lk,rp]=await Promise.all([get(ref(db,'harbor_likes')),get(ref(db,`harbor_user_reposts/${me.uid}`))]);
   liked=new Set();if(lk.exists())lk.forEach(c=>{if(c.child(me.uid).exists())liked.add(c.key)});
   reposted=new Set();if(rp.exists())rp.forEach(c=>reposted.add(c.key))}catch{}}
@@ -820,34 +831,15 @@ function startListeners(){unsubs.forEach(u=>{try{u()}catch{}});unsubs=[];
   if(s.exists())s.forEach(c=>dmList[c.key]=c.val());
   await loadUsers(Object.keys(dmList));
   if(view==='messages'&&!dmUid)renderView()}));
+ unsubs.push(onValue(query(ref(db,'harbor_trends'),orderByChild('count'),limitToLast(10)),s=>{
+  if(!s.exists())return;const list=[];s.forEach(c=>list.push({tag:c.val().tag||c.key,n:c.val().count||0}));
+  trendsCache=list.sort((a,b)=>b.n-a.n);
+  if(!$('#app').classList.contains('hidden')&&!['TEXTAREA','INPUT'].includes(document.activeElement.tagName))renderRight()}));
  refreshMyStates()}
-/* ---------- demo preview ---------- */
-function startDemo(){demo=true;me={uid:'demo-me'};
- const now=Date.now(),H=36e5;
- users={'demo-me':{name:'You',username:'you',bio:'Just landed on Harbor ⚓',createdAt:now-400*24*H,photoURL:''},
-  u1:{name:'Amina Khumalo',username:'amina',bio:'Let’s make today count ✨',paidVerifiedAt:now,createdAt:now-700*24*H},
-  u2:{name:'Thabo Mokoena',username:'thabom',bio:'Chasing sunsets and good football',createdAt:now-500*24*H},
-  u3:{name:'Zanele Dube',username:'zanele',bio:'Product designer · Johannesburg',createdAt:now-900*24*H},
-  u4:{name:'Mzansi Sounds',username:'mzansisounds',bio:'New drops and playlists',isBusinessAccount:true,createdAt:now-1000*24*H}};
- myProfile=users['demo-me'];follows=new Set(['u1','u3']);bookmarks=new Set();liked=new Set(['d2']);reposted=new Set();
- followersOf={'demo-me':128,u1:45200,u2:3100,u3:9800,u4:120000};
- posts=[
-  {id:'d1',uid:'u1',text:'Good morning Harbor ⚓ What is everyone building today? #BuildInPublic',createdAt:now-12*6e4,replyTo:null,likeCount:342,repostCount:41,replyCount:58,viewCount:28400},
-  {id:'d2',uid:'u3',text:'Clean timelines, big type, zero clutter. This is how a feed should feel.',mediaURL:'https://picsum.photos/seed/harbor9/1000/560',mediaType:'image',createdAt:now-2*H,replyTo:null,likeCount:1204,repostCount:203,replyCount:96,viewCount:142000},
-  {id:'d3',uid:'u2',text:'Starting XI is out and I have questions 👀 #BafanaBafana',createdAt:now-4*H,replyTo:null,likeCount:876,repostCount:92,replyCount:431,viewCount:98000},
-  {id:'d4',uid:'u4',text:'Friday playlist is live 🎶 amapiano essentials, no skips. #MzansiSounds',createdAt:now-7*H,replyTo:null,likeCount:2310,repostCount:540,replyCount:187,viewCount:310000},
-  {id:'d5',uid:'u1',text:'@you welcome aboard! Post your first update 👇',createdAt:now-9*H,replyTo:null,likeCount:98,repostCount:4,replyCount:12,viewCount:5600}];
- notifs=[{id:'n1',type:'like',fromUid:'u1',postId:'d2',text:'Clean timelines, big type…',createdAt:now-H,read:false},
-  {id:'n2',type:'follow',fromUid:'u3',createdAt:now-3*H,read:false}];
- dmList={u1:{lastText:'Welcome to Harbor!',lastAt:now-30*6e4}};
- dmMsgs=[{id:'m1',uid:'u1',text:'Welcome to Harbor!',createdAt:now-30*6e4,thread:'demo-me_u1'}];
- whoCache=null;computeTrends();view='home';shell();
- toast('Preview mode — posts stay on this device')}
 /* ---------- init ---------- */
 document.documentElement.dataset.theme=localStorage.getItem('harbor-theme')||'dark';
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeMenu()}});
 onAuthStateChanged(auth,async user=>{
- if(demo)return;
  if(!user){me=null;unsubs.forEach(u=>{try{u()}catch{}});unsubs=[];showAuth();return}
  me=user;await ensureProfile(user,'email');
  users[user.uid]=null;delete users[user.uid];
